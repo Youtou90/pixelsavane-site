@@ -3,7 +3,7 @@
   "use strict";
 
   var C = window.PS_CONFIG || {};
-  var WA = C.whatsapp || "237695151026";
+  var WA = C.whatsapp || "237696229416";
   var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Liens WhatsApp avec message pré-rempli : <a data-wa="Bonjour…"> */
@@ -15,7 +15,10 @@
   document.querySelectorAll("[data-lien]").forEach(function (a) {
     var cle = a.getAttribute("data-lien");
     var url = C[cle];
-    if (!url) return;
+    if (!url) {
+      if (/^(facebook|tiktok|youtube|linkedin)$/.test(cle)) a.hidden = true;
+      return;
+    }
     a.href = url + (a.getAttribute("data-ancre") || "");
     if (/^(facebook|tiktok|youtube|linkedin|samuel)/.test(cle)) {
       a.target = "_blank";
@@ -35,8 +38,10 @@
       s.replaceWith(a);
     });
   }
-  if (C.facebook && C.tiktok && C.youtube) {
-    document.querySelectorAll("[data-reseaux-note]").forEach(function (p) { p.hidden = true; });
+  document.querySelectorAll("[data-reseaux-note]").forEach(function (p) { p.hidden = true; });
+  /* Aucun réseau renseigné : le bloc « Réseaux » entier reste caché */
+  if (!C.facebook && !C.tiktok && !C.youtube) {
+    document.querySelectorAll("[data-reseaux]").forEach(function (b) { b.hidden = true; });
   }
 
   /* Menu mobile */
